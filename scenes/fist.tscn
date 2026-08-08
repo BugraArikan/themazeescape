@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://cls4iy6uf7s66"]
+
+[ext_resource type="Script" path="res://scripts/fist.gd" id="1_d3nrg"]
+[ext_resource type="Texture2D" uid="uid://chsx8q4fqtxho" path="res://sprites/Run/RunComp/Run1ff.png" id="2_cjl3d"]
+[ext_resource type="Texture2D" uid="uid://8hnjayylso1g" path="res://sprites/Run/RunComp/Run2ff.png" id="3_cyw3d"]
+[ext_resource type="Texture2D" uid="uid://ccm43ja26ovt4" path="res://sprites/Run/RunComp/Run3ff.png" id="4_0ikgh"]
+[ext_resource type="Texture2D" uid="uid://dbxknj7xv1r8t" path="res://sprites/Run/RunComp/Run4ff.png" id="5_emr23"]
+[ext_resource type="Texture2D" uid="uid://dkt8n6cmr816p" path="res://sprites/Run/RunComp/Run5ff.png" id="6_y8j2q"]
+[ext_resource type="Texture2D" uid="uid://8nsf34piodie" path="res://sprites/Run/RunComp/Run6ff.png" id="7_vf4yx"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_javvk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cjl3d")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cjl3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cyw3d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0ikgh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_emr23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_y8j2q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vf4yx")
+}],
+"loop": false,
+"name": &"run",
+"speed": 7.0
+}]
+
+[node name="Fist" type="Node3D"]
+script = ExtResource("1_d3nrg")
+
+[node name="gunLayer" type="CanvasLayer" parent="."]
+
+[node name="gunControl" type="Control" parent="gunLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="gunSprite" type="AnimatedSprite2D" parent="gunLayer/gunControl"]
+position = Vector2(580, 360)
+scale = Vector2(0.959167, 0.658547)
+sprite_frames = SubResource("SpriteFrames_javvk")
+animation = &"run"
+autoplay = "idle"
+
+[node name="GunRays" type="Node3D" parent="."]
+
+[node name="RayCast3D" type="RayCast3D" parent="GunRays"]

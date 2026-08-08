@@ -1,0 +1,103 @@
+[gd_scene load_steps=11 format=3 uid="uid://e3rnjq5yk1li"]
+
+[ext_resource type="Script" path="res://scripts/shotgun.gd" id="1_ouk24"]
+[ext_resource type="Texture2D" uid="uid://bw8efq61xgwlh" path="res://sprites/shotgun/newShotgun/semscrap1y.png" id="2_bb236"]
+[ext_resource type="Texture2D" uid="uid://ch63s3xwqlglm" path="res://sprites/shotgun/newShotgun/semscrap2y.png" id="3_fqu6n"]
+[ext_resource type="Texture2D" uid="uid://bhkqulkcy8rkd" path="res://sprites/shotgun/newShotgun/semscrap3y.png" id="4_ullvm"]
+[ext_resource type="Texture2D" uid="uid://bsrqkkn858k13" path="res://sprites/shotgun/newShotgun/semscrap4y.png" id="5_k4fec"]
+[ext_resource type="Texture2D" uid="uid://brvkurk2c34ft" path="res://sprites/shotgun/newShotgun/sems1y.png" id="6_85sov"]
+[ext_resource type="Texture2D" uid="uid://dq3yvg21c0ch1" path="res://sprites/muzzleFlash.png" id="6_110wa"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_javvk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bb236")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fqu6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ullvm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_k4fec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_k4fec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ullvm")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_85sov")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_8ixx5"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5dlfx"]
+_data = {
+"idle": SubResource("Animation_8ixx5")
+}
+
+[node name="Shotgun" type="Node3D"]
+script = ExtResource("1_ouk24")
+
+[node name="gunLayer" type="CanvasLayer" parent="."]
+
+[node name="gunControl" type="Control" parent="gunLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="gunSprite" type="AnimatedSprite2D" parent="gunLayer/gunControl"]
+position = Vector2(585, 407)
+scale = Vector2(0.651593, 0.556553)
+sprite_frames = SubResource("SpriteFrames_javvk")
+animation = &"idle"
+autoplay = "idle"
+metadata/_edit_group_ = true
+
+[node name="muzzleFlash" type="Sprite2D" parent="gunLayer/gunControl/gunSprite"]
+visible = false
+z_index = -1
+position = Vector2(23.484, -308.335)
+scale = Vector2(3, 3)
+texture = ExtResource("6_110wa")
+hframes = 2
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="gunLayer/gunControl/gunSprite/muzzleFlash"]
+libraries = {
+"": SubResource("AnimationLibrary_5dlfx")
+}
+
+[node name="GunRays" type="Node3D" parent="."]
+
+[node name="RayCast3D" type="RayCast3D" parent="GunRays"]
