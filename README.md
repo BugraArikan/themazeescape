@@ -1,6 +1,6 @@
 # theMazescape 🧩
 
-A 2.5D first-person maze escape game developed as the final group exam project for the **Siber Vatan** and **Red Punch Studios** game development bootcamp.
+A 2.5D first-person maze escape game developed as the final group exam project for the **Siber Vatan** and **Red Punch Studios** game development bootcamp. The entire project was conceptualized, built, and exported within a strict **1-week time limit**.
 
 ## About The Project
 This project is a unique blend of a 3D labyrinth environment with 2D first-person elements (often referred to as 2.5D, paying homage to classic retro shooters). The main objective is to navigate through a complex 3D maze and successfully find the exit.
@@ -9,17 +9,18 @@ This project is a unique blend of a 3D labyrinth environment with 2D first-perso
 Instead of using standard internet assets, the first-person view features **custom-made 2D sprites of my actual arm and weapon**. I photographed my own arm frame-by-frame to create realistic, hand-crafted running and shooting animations, bringing a very personal and creative touch to the game's retro aesthetic.
 
 ### Key Mechanics & Technical Focus:
+* **Rapid Prototyping:** Successfully managing team dynamics and project scope to deliver a playable `.exe` within just **7 days**.
 * **2.5D Architecture:** Integrating 2D character sprites within a fully constructed 3D maze world.
 * **Custom Animations:** Frame-by-frame 2D sprite animation mechanics using real-world photography.
 * **UI/HUD:** Designing and implementing a functional in-game Heads-Up Display.
-* **Project Build Pipeline:** Experiencing the end-to-end development cycle, culminating in exporting the final project as a standalone Windows executable (`.exe`).
+* **Project Build Pipeline:** Experiencing the end-to-end development cycle, culminating in exporting the final project as a standalone Windows executable.
 
 ## Technologies Used
 * **Game Engine:** Godot Engine
 * **Language:** GDScript
 
 ## Project Status
-**Completed / Final Exam Project**
+**Completed / Final Exam Project (1-Week Game Jam Style)**
 
 ---
 *Note: Check out the screenshots below to see the custom 2D arm animations in action within the 3D maze!*
